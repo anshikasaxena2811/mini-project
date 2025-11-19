@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get Started - MINI Project Spell Checker</title>
+  <style>
+
+        /* Header styling */
+        header {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Navigation (optional) */
+        nav {
+            margin-top: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        /* Main content area */
+        main {
+            padding: 20px;
+        }
+
+        /* Footer styling */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+        .fancy-heading {
+        font-size: 3em;
+        background: linear-gradient(90deg, #ff7e5f, #feb47b);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-align: center;
+        animation: slideIn 1.5s ease-out;
+        letter-spacing: 2px;
+        font-weight: bold;
+        }
+        @keyframes slideIn {
+        0% {
+            opacity: 0;
+            transform: translateY(-50px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    </style>
+</head>
+<body>
+  <header>
+        <h1>MINI Project</h1>
+        <nav>
+            <!-- Optional: links -->
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+  <h1 class="fancy-heading">Check Your sentences</h1>
+
+  <!-- ✅ This form sends the sentence to Flask (Python) -->
+  <form method="POST" action="/getstarted">
+    <input type="text" name="sentence" placeholder="Enter a sentence..." required>
+    <button type="submit">Check</button>
+  </form>
+
+  <!-- ✅ Flask sends back the result, shown here -->
+  {% if result %}
+    <div>
+      <h3>Result:</h3>
+      <p>{{ result|safe }}</p>
+    </div>
+  {% endif %}
+
+  <p><a href="/">⬅ Back to Home</a></p>
+  <footer>
+        &copy; 2025 @MIT Institutes
+    </footer>
+</body>
+
+</html>
